@@ -1,0 +1,180 @@
+file	scope	constraint	value	detail
+*.BAS	BC 4.50	options	/O/AH/C:512	Use the TWterm targets in build.py. Compare build/out to build/ref for TWTERM, SETUP and INSTALL.
+*.BAS	SYMBOLS.TSV	scope	per file	Names are inferred from use. Definitions and declarations are indexed independently. The same name can have a different meaning in another SUB. The scope is the destination scope for relocated labels.
+*.BAS	SYMBOLS.TSV	length_group	Gnn	Group numbers restart in each file. Appending a letter to a baseline identifier exposed the affected BC_CN offsets. The sums are a guide to balancing names with the same effect. A dash means no length response recorded. Always recompile to check.
+*.BAS	BC_CN	offsets	decimal, zero based	Some padding in the constant segment depends on cumulative name lengths. Other positions expose the uppercased final character with its high bit set. Names ending in 0 on the ANSI handlers are an example.
+*.BAS	BC 4.50	order	local strings and arrays	Changing the leading letter can reorder local storage or cleanup code. Keep the order of declarations and first use. Code differences can occur even when BC_CN is unchanged.
+*.BAS	COMMON	layout	positional	Slots and reserves cover unused portions of shared data in modules with shorter views. Keep their types, count and order. DIM SHARED also reserves words outside COMMON.
+*.BAS	constants	placement	procedure local	Additional named numeric constants help balance BC's symbol storage. Moving definitions over a new local or literal can affect output even when the value stays the same.
+*.BAS	line wrapping	screen text and DATA	CP437	Keep message spelling and punctuation including backticks. A test with a split SETUP string changed generated code. Separate DATA statements changed BC_DS and code in TWEXTRA. An underscore inside DATA failed compilation.
+INSTALL.BAS	module	probe	V2$	The isolated change to DestPath$ broke cmp. Rebalancing the names restored the distributed executable.
+MAPER.BAS	StarMap	constant order	OrganicsColumnNumber, EquipmentColumnNo	Moving this pair ahead of SELECT CASE changed the object. Keep them near the second product column.
+TWEXTRA.BAS	Scroll, PageKeys, Assets	unused labels	14	Removing the FIGREP group changed BC_CN[3383] from 04h to 00h. The replacements divide scrolling, paging and asset reports into sections. Moving all fourteen into Assets also changed local storage.
+TWMACRO.BAS	Product, RunMacro	unused labels	5	PTRADE1 through PTRADE5 became GetItem, ReadQty, TestQty, LoadJob and JobType. Each name has seven letters. Deleting the first three changed BC_CN[107] and later padding. Keep these before the next string allocation.
+RUCKUS.ASM	library	attribution	RUCKUS-DAC 19-Oct-94	The embedded data carries the Cornel Huth copyright. This library is linked into TWTERM.EXE. Public names follow RUCKDAC.DOC. D and L identifiers in the ledger encode prior segment offsets. Private names describe inferred roles.
+RUCKUS.ASM	assembly	instruction forms	FCALL, LOADALL	Keep the explicit 9Ah far call with offset and segment. The two 0Fh,07h sequences denote 386 LOADALL. Retain short jumps between consecutive timer port accesses and the code templates selected by SetFastMod.
+RUCKUS.ASM	assembly	syntax	BYTE PTR, GetBytePosDac	Operand sizes and documented API names are code. The prose lint applies to comments. No offset labels are needed.
+EVGDATA.ASM	_BSS	reservation	0ACh	Space shared with other graphics routines. TITLE_ uses an offset relative to _DATA.
+INSTALL.BAS	EditDir	last character	CurPos%	BC_CN[1671] = D3h from S with bit 7 set.
+INSTALL.BAS	G01	name lengths	86	24 occurrences in the symbol ledger. First sensitive BC_CN offset 55. Last 2085. Total excludes type signs and extra CONST declarations.
+INSTALL.BAS	G02	name lengths	1	1 occurrences in the symbol ledger. First sensitive BC_CN offset 55. Last 2085. Total excludes type signs and extra CONST declarations.
+INSTALL.BAS	G03	name lengths	11	2 occurrences in the symbol ledger. First sensitive BC_CN offset 1087. Last 2085. Total excludes type signs and extra CONST declarations.
+INSTALL.BAS	G04	name lengths	101	17 occurrences in the symbol ledger. First sensitive BC_CN offset 1777. Last 2085. Total excludes type signs and extra CONST declarations.
+INSTALL.BAS	G05	name lengths	4	1 occurrences in the symbol ledger. First sensitive BC_CN offset 2075. Last 2085. Total excludes type signs and extra CONST declarations.
+MAPER.BAS	StarMap	unused CONST	EquipmentColumnNo	Keep declaration and spelling for BC name and constant pools.
+MAPER.BAS	module	unused COMMON SHARED	81	Slot1%, Slot2%, Slot3%, Slot4%, Slot5%, Slot6%, Common7%, Common8%, Common9%, Common10%, Common11%, Common12%, Common13%, Common14%, Common15%, Common16%, Common17%, Common18%, Common19%, Common20%, Common21%, Common22%, Common23%, Common24%, Common25%, Common26%, Common27%, Common28%, Common29%, Common30%, Common31%, Common32%, Common33%, Common34%, Common35%, Common36%, Common37%, Common38%, Common39%, Common40%, Common41%, Common42%, Common43%, Common44%, Common45%, Common46%, Common47%, Common48%, Common49%, Common50%, Common51%, Common52%, Common53%, Common54%, Common55%, Common56%, Common57%, Common58%, Common59%, Common60%, Common61%, Common62%, Common63%, Common64%, Common65%, Common66%, Common67%, Common68%, Common69%, Common70%, Common71%, Common72%, Common73%, Common74%, Common75%, Common76%, Common77%, Common78%, Common79%, Common80%, Common81%
+MAPER.BAS	G01	name lengths	1050	171 occurrences in the symbol ledger. First sensitive BC_CN offset 349. Last 403. Total excludes type signs and extra CONST declarations.
+MAPER.BAS	G02	name lengths	2	1 occurrences in the symbol ledger. First sensitive BC_CN offset 385. Last 403. Total excludes type signs and extra CONST declarations.
+PLAYVOC.BAS	module	unused COMMON SHARED	49	Res1%, Res2%, Res3%, Res4%, Res5%, Res6%, Res7%, Res8%, Res9%, Res10%, Res11%, Res12%, Res13%, Res14%, Res15%, Res16%, Res17%, Res18%, Res19%, Res20%, Res21%, Res22%, Res23%, Res24%, Res25%, Res26%, Res27%, Res28%, Res29%, Res30%, Slot31%, Slot32%, Slot33%, Slot34%, Slot35%, Slot36%, Slot37%, Slot38%, Slot39%, Slot40%, Slot41%, Slot42%, Slot43%, Slot44%, Slot45%, Slot46%, Slot47%, Slot48%, Slot49%
+PLAYVOC.BAS	module	unused DIM SHARED	48	Work50%, Work51%, Work52%, Work53%, Work54%, Work55%, Work56%, Work57%, Work58%, Work59%, Work60%, Work61%, Work62%, Work63%, Work64%, Work65%, Work66%, Work67%, Work68%, Work69%, Work70%, Work71%, Work72%, Work73%, Work74%, Work75%, Work76%, Work77%, Work78%, Work79%, Work80%, Work81%, Work82%, Work83%, Work84%, Work85%, Work86%, Work87%, Work88%, Work89%, Work90%, Work91%, Work92%, Work93%, Work94%, Work95%, Work96%, Work97%
+PLAYVOC.BAS	InitSB	last character	SoundIRQ%	BC_CN[27] = D1h from Q with bit 7 set.
+PLAYVOC.BAS	InitSB	last character	SoundDMA%	BC_CN[33] = C1h from A with bit 7 set.
+PLAYVOC.BAS	InitSB	last character	BoardType%	BC_CN[39] = C5h from E with bit 7 set.
+PLAYVOC.BAS	G01	name lengths	243	25 occurrences in the symbol ledger. First sensitive BC_CN offset 45. Last 267. Total excludes type signs and extra CONST declarations.
+PLAYVOC.BAS	G02	name lengths	828	151 occurrences in the symbol ledger. First sensitive BC_CN offset 45. Last 267. Total excludes type signs and extra CONST declarations.
+PLAYVOC.BAS	G03	name lengths	127	15 occurrences in the symbol ledger. First sensitive BC_CN offset 59. Last 267. Total excludes type signs and extra CONST declarations.
+PLAYVOC.BAS	G04	name lengths	107	9 occurrences in the symbol ledger. First sensitive BC_CN offset 113. Last 267. Total excludes type signs and extra CONST declarations.
+PLAYVOC.BAS	G05	name lengths	44	3 occurrences in the symbol ledger. First sensitive BC_CN offset 267. Last 267. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	module	unused COMMON SHARED	33	Slot1%, Slot2%, Slot3%, Slot4%, Slot5%, Slot6%, Slot7%, Slot8%, Slot9%, Slot10%, Slot11%, Slot12%, Slot13%, Slot14%, Slot15%, Slot16%, Slot17%, Slot18%, Slot19%, Slot20%, Slot21%, Slot22%, Slot23%, Slot24%, Slot25%, Slot26%, Slot27%, Slot28%, Slot29%, Slot30%, Slot31%, Slot32%, Slot33%
+SETUP.BAS	Settings	last character	Port2$	BC_CN[2961] = B2h from 2 with bit 7 set.
+SETUP.BAS	SaveCfg	last character	Port$	BC_CN[4391] = D4h from T with bit 7 set.
+SETUP.BAS	G01	name lengths	696	153 occurrences in the symbol ledger. First sensitive BC_CN offset 47. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G02	name lengths	28	8 occurrences in the symbol ledger. First sensitive BC_CN offset 85. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G03	name lengths	168	36 occurrences in the symbol ledger. First sensitive BC_CN offset 329. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G04	name lengths	30	3 occurrences in the symbol ledger. First sensitive BC_CN offset 579. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G05	name lengths	20	5 occurrences in the symbol ledger. First sensitive BC_CN offset 703. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G06	name lengths	3	1 occurrences in the symbol ledger. First sensitive BC_CN offset 981. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G07	name lengths	26	5 occurrences in the symbol ledger. First sensitive BC_CN offset 2973. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G08	name lengths	12	6 occurrences in the symbol ledger. First sensitive BC_CN offset 3861. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G09	name lengths	34	11 occurrences in the symbol ledger. First sensitive BC_CN offset 3899. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G10	name lengths	23	6 occurrences in the symbol ledger. First sensitive BC_CN offset 3971. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G11	name lengths	54	14 occurrences in the symbol ledger. First sensitive BC_CN offset 4017. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	G12	name lengths	30	9 occurrences in the symbol ledger. First sensitive BC_CN offset 4369. Last 4383. Total excludes type signs and extra CONST declarations.
+SETUP.BAS	module	over 79 columns	1	DATA rows or quoted screen text at lines 909.
+TWEXTRA.BAS	module	unused CONST	MAXYEAR	Keep declaration and spelling for BC name and constant pools.
+TWEXTRA.BAS	Delay	unused CONST	ZEROPAD$	Keep declaration and spelling for BC name and constant pools.
+TWEXTRA.BAS	Ask	unused CONST	MsgWidth	Keep declaration and spelling for BC name and constant pools.
+TWEXTRA.BAS	module	unused COMMON SHARED	71	Reserve1%, Reserve2%, Reserve3%, Reserve4%, Reserve5%, Spare6%, Spare7%, Spare8%, Spare9%, Spare10%, Spare11%, Spare12%, Spare13%, Spare14%, Spare15%, Spare16%, Spare17%, Spare18%, Spare19%, Spare20%, Spare21%, Spare22%, Spare23%, Spare24%, Spare25%, Spare26%, Spare27%, Spare28%, Spare29%, Spare30%, Spare31%, Spare32%, Spare33%, Spare34%, Spare35%, Spare36%, Spare37%, Spare38%, Spare39%, Spare40%, Spare41%, Spare42%, Spare43%, Spare44%, Spare45%, Spare46%, Spare47%, Spare48%, Spare49%, Spare50%, Spare51%, Spare52%, Spare53%, Spare54%, Spare55%, Spare56%, Spare57%, Spare58%, Spare59%, Spare60%, Spare61%, Spare62%, Spare63%, Spare64%, Spare65%, Spare66%, Spare67%, Spare68%, Spare69%, Spare70%, Spare71%
+TWEXTRA.BAS	TrimTraders	last character	LastDate$	BC_CN[93] = C5h from E with bit 7 set.
+TWEXTRA.BAS	EditText	last character	Sz%	BC_CN[225] = DAh from Z with bit 7 set.
+TWEXTRA.BAS	ProbeList	last character	Ix%	BC_CN[253] = D8h from X with bit 7 set.
+TWEXTRA.BAS	ProbeList	last character	Count%	BC_CN[315] = D4h from T with bit 7 set.
+TWEXTRA.BAS	ProbeList	last character	PortCount%	BC_CN[321] = D4h from T with bit 7 set.
+TWEXTRA.BAS	Choices	last character	PxZ%	BC_CN[613] = DAh from Z with bit 7 set.
+TWEXTRA.BAS	CheckPak	last character	Ix%	BC_CN[973] = D8h from X with bit 7 set.
+TWEXTRA.BAS	ScanLog	last character	MyLogFil$	BC_CN[1133] = CCh from L with bit 7 set.
+TWEXTRA.BAS	ScanLog	last character	PlanetList	BC_CN[1165] = D4h from T with bit 7 set.
+TWEXTRA.BAS	ScanLog	last character	Sectors	BC_CN[1179] = D3h from S with bit 7 set.
+TWEXTRA.BAS	ScanLog	last character	GetStats	BC_CN[1211] = D3h from S with bit 7 set.
+TWEXTRA.BAS	ScanLog	last character	Row%	BC_CN[1237] = D7h from W with bit 7 set.
+TWEXTRA.BAS	ScanTraders	last character	DataArea%	BC_CN[2989] = C1h from A with bit 7 set.
+TWEXTRA.BAS	G01	name lengths	1271	237 occurrences in the symbol ledger. First sensitive BC_CN offset 165. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G02	name lengths	174	28 occurrences in the symbol ledger. First sensitive BC_CN offset 165. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G03	name lengths	92	38 occurrences in the symbol ledger. First sensitive BC_CN offset 245. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G04	name lengths	326	62 occurrences in the symbol ledger. First sensitive BC_CN offset 625. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G05	name lengths	55	17 occurrences in the symbol ledger. First sensitive BC_CN offset 795. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G06	name lengths	298	73 occurrences in the symbol ledger. First sensitive BC_CN offset 1747. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G07	name lengths	162	31 occurrences in the symbol ledger. First sensitive BC_CN offset 3075. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G08	name lengths	35	8 occurrences in the symbol ledger. First sensitive BC_CN offset 587. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G09	name lengths	10	2 occurrences in the symbol ledger. First sensitive BC_CN offset 1791. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G10	name lengths	14	2 occurrences in the symbol ledger. First sensitive BC_CN offset 2261. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G11	name lengths	29	4 occurrences in the symbol ledger. First sensitive BC_CN offset 2295. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G12	name lengths	5	2 occurrences in the symbol ledger. First sensitive BC_CN offset 2415. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	G13	name lengths	24	4 occurrences in the symbol ledger. First sensitive BC_CN offset 3091. Last 3091. Total excludes type signs and extra CONST declarations.
+TWEXTRA.BAS	module	over 79 columns	10	DATA rows or quoted screen text at lines 70, 71, 85, 86, 92, 96, 97, 99, 101, 105.
+TWFEATS.BAS	module	unused CONST	TRUE	Keep declaration and spelling for BC name and constant pools.
+TWFEATS.BAS	DataMenu	unused CONST	APPENDTO$	Keep declaration and spelling for BC name and constant pools.
+TWFEATS.BAS	module	unused COMMON SHARED	26	Sp1%, Sp2%, Sp3%, Sp4%, Sp5%, Sp6%, Sp7%, Sp8%, Sp9%, Sp10%, Sp11%, Sp12%, Sp13%, Sp14%, Sp15%, Sp16%, Sp17%, Sp18%, Sp19%, Sp20%, Sp21%, Sp22%, Sp23%, Sp24%, Res25%, Res26%
+TWFEATS.BAS	DataMenu	last character	ChooseRoute	BC_CN[115] = C5h from E with bit 7 set.
+TWFEATS.BAS	DataMenu	last character	BeginList	BC_CN[327] = D4h from T with bit 7 set.
+TWFEATS.BAS	DataMenu	last character	Median%	BC_CN[333] = CEh from N with bit 7 set.
+TWFEATS.BAS	DataMenu	last character	FinishList	BC_CN[375] = D4h from T with bit 7 set.
+TWFEATS.BAS	MergeData	last character	PxZ%	BC_CN[3345] = DAh from Z with bit 7 set.
+TWFEATS.BAS	PortPairs	last character	PxZ%	BC_CN[4001] = DAh from Z with bit 7 set.
+TWFEATS.BAS	RobPorts	last character	Y%	BC_CN[4881] = D9h from Y with bit 7 set.
+TWFEATS.BAS	Explore	last character	SearchFar	BC_CN[4957] = D2h from R with bit 7 set.
+TWFEATS.BAS	Explore	last character	Branch$	BC_CN[5033] = C8h from H with bit 7 set.
+TWFEATS.BAS	G01	name lengths	1031	211 occurrences in the symbol ledger. First sensitive BC_CN offset 263. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G02	name lengths	200	36 occurrences in the symbol ledger. First sensitive BC_CN offset 1529. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G03	name lengths	100	20 occurrences in the symbol ledger. First sensitive BC_CN offset 2291. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G04	name lengths	77	8 occurrences in the symbol ledger. First sensitive BC_CN offset 263. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G05	name lengths	74	6 occurrences in the symbol ledger. First sensitive BC_CN offset 263. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G06	name lengths	275	36 occurrences in the symbol ledger. First sensitive BC_CN offset 885. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G07	name lengths	32	3 occurrences in the symbol ledger. First sensitive BC_CN offset 949. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G08	name lengths	39	8 occurrences in the symbol ledger. First sensitive BC_CN offset 1291. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G09	name lengths	31	9 occurrences in the symbol ledger. First sensitive BC_CN offset 1579. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G10	name lengths	2	2 occurrences in the symbol ledger. First sensitive BC_CN offset 1849. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G11	name lengths	29	8 occurrences in the symbol ledger. First sensitive BC_CN offset 2101. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G12	name lengths	156	32 occurrences in the symbol ledger. First sensitive BC_CN offset 2899. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G13	name lengths	154	40 occurrences in the symbol ledger. First sensitive BC_CN offset 3195. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G14	name lengths	103	27 occurrences in the symbol ledger. First sensitive BC_CN offset 3273. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G15	name lengths	4	1 occurrences in the symbol ledger. First sensitive BC_CN offset 3337. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G16	name lengths	222	44 occurrences in the symbol ledger. First sensitive BC_CN offset 3619. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G17	name lengths	148	40 occurrences in the symbol ledger. First sensitive BC_CN offset 3917. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G18	name lengths	121	25 occurrences in the symbol ledger. First sensitive BC_CN offset 4567. Last 4567. Total excludes type signs and extra CONST declarations.
+TWFEATS.BAS	G19	name lengths	3	1 occurrences in the symbol ledger. First sensitive BC_CN offset 4767. Last 4767. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	module	unused CONST	LASTV	Keep declaration and spelling for BC name and constant pools.
+TWMACRO.BAS	module	unused COMMON SHARED	27	Reserve1%, Reserve2%, Reserve3%, Reserve4%, PageStore5%, PageStore6%, PageStore7%, PageStore8%, PageStore9%, PageStore10%, PageStore11%, PageStore12%, PageStore13%, PageStore14%, PageStore15%, PageStore16%, PageStore17%, PageStore18%, PageStore19%, PageStore20%, PageStore21%, PageStore22%, PageStore23%, PageStore24%, PageStore25%, PageStore26%, PageStore27%
+TWMACRO.BAS	RunMacro	last character	Ix%	BC_CN[1037] = D8h from X with bit 7 set.
+TWMACRO.BAS	RunMacro	last character	Ct%	BC_CN[2093] = D4h from T with bit 7 set.
+TWMACRO.BAS	RunMacro	last character	J$	BC_CN[4195] = CAh from J with bit 7 set.
+TWMACRO.BAS	MacroMenu	last character	Ix%	BC_CN[4537] = D8h from X with bit 7 set.
+TWMACRO.BAS	DoCommand	last character	Factor!	BC_CN[5123] = D2h from R with bit 7 set.
+TWMACRO.BAS	G01	name lengths	1289	226 occurrences in the symbol ledger. First sensitive BC_CN offset 107. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G02	name lengths	49	21 occurrences in the symbol ledger. First sensitive BC_CN offset 1067. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G03	name lengths	83	18 occurrences in the symbol ledger. First sensitive BC_CN offset 4549. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G04	name lengths	105	22 occurrences in the symbol ledger. First sensitive BC_CN offset 1967. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G05	name lengths	7	2 occurrences in the symbol ledger. First sensitive BC_CN offset 2107. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G06	name lengths	10	3 occurrences in the symbol ledger. First sensitive BC_CN offset 2371. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G07	name lengths	3	1 occurrences in the symbol ledger. First sensitive BC_CN offset 2525. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G08	name lengths	9	2 occurrences in the symbol ledger. First sensitive BC_CN offset 2767. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G09	name lengths	140	23 occurrences in the symbol ledger. First sensitive BC_CN offset 3469. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G10	name lengths	2	1 occurrences in the symbol ledger. First sensitive BC_CN offset 3587. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G11	name lengths	55	11 occurrences in the symbol ledger. First sensitive BC_CN offset 4181. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G12	name lengths	1	1 occurrences in the symbol ledger. First sensitive BC_CN offset 4221. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G13	name lengths	45	13 occurrences in the symbol ledger. First sensitive BC_CN offset 4329. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G14	name lengths	102	24 occurrences in the symbol ledger. First sensitive BC_CN offset 4483. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G15	name lengths	19	5 occurrences in the symbol ledger. First sensitive BC_CN offset 4555. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G16	name lengths	13	3 occurrences in the symbol ledger. First sensitive BC_CN offset 4671. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G17	name lengths	31	8 occurrences in the symbol ledger. First sensitive BC_CN offset 4865. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G18	name lengths	64	17 occurrences in the symbol ledger. First sensitive BC_CN offset 4991. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G19	name lengths	22	9 occurrences in the symbol ledger. First sensitive BC_CN offset 5049. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	G20	name lengths	234	41 occurrences in the symbol ledger. First sensitive BC_CN offset 5883. Last 5883. Total excludes type signs and extra CONST declarations.
+TWMACRO.BAS	module	over 79 columns	3	DATA rows or quoted screen text at lines 569, 2664, 2667.
+TWSCREEN.BAS	module	unused DIM SHARED	2	Reg AS RegTypeX, Reply AS RegTypeX
+TWSCREEN.BAS	LevelPanel	last character	Ix%	BC_CN[1727] = D8h from X with bit 7 set.
+TWSCREEN.BAS	OrderForm	last character	PgZ%	BC_CN[2593] = DAh from Z with bit 7 set.
+TWSCREEN.BAS	G01	name lengths	147	49 occurrences in the symbol ledger. First sensitive BC_CN offset 59. Last 2931. Total excludes type signs and extra CONST declarations.
+TWSCREEN.BAS	G02	name lengths	52	15 occurrences in the symbol ledger. First sensitive BC_CN offset 1591. Last 2931. Total excludes type signs and extra CONST declarations.
+TWSCREEN.BAS	G03	name lengths	89	27 occurrences in the symbol ledger. First sensitive BC_CN offset 2671. Last 2931. Total excludes type signs and extra CONST declarations.
+TWSCREEN.BAS	module	over 79 columns	2	DATA rows or quoted screen text at lines 142, 153.
+TWTERM50.BAS	module	unused DIM SHARED	20	Spare1%, UnusedWord2%, UnusedWord3%, UnusedWord4%, UnusedWord5%, UnusedWord6%, UnusedWord7%, UnusedWord8%, UnusedWord9%, UnusedWord10%, SpareWord11%, SpareWord12%, SpareWord13%, SpareWord14%, SpareWord15%, SpareWord16%, SpareWord17%, SpareWord18%, SpareWord19%, SpareWord20%
+TWTERM50.BAS	module	last character	BadUniv$	BC_CN[59] = D6h from V with bit 7 set.
+TWTERM50.BAS	module	last character	SectCutoff%	BC_CN[409] = C6h from F with bit 7 set.
+TWTERM50.BAS	GameLine	last character	Z%	BC_CN[283] = DAh from Z with bit 7 set.
+TWTERM50.BAS	DialMenu	last character	Dialing	BC_CN[2355] = C7h from G with bit 7 set.
+TWTERM50.BAS	FunctionKey	last character	Row%	BC_CN[2539] = D7h from W with bit 7 set.
+TWTERM50.BAS	FunctionKey	last character	Action%	BC_CN[2551] = CEh from N with bit 7 set.
+TWTERM50.BAS	Terminal	last character	SaveCursorPosition0	BC_CN[2611] = B0h from 0 with bit 7 set.
+TWTERM50.BAS	Terminal	last character	RestoreCursorPosition0	BC_CN[2617] = B0h from 0 with bit 7 set.
+TWTERM50.BAS	Terminal	last character	ClearTerminalWindow0	BC_CN[2623] = B0h from 0 with bit 7 set.
+TWTERM50.BAS	Terminal	last character	EraseToEndOfLine0	BC_CN[2629] = B0h from 0 with bit 7 set.
+TWTERM50.BAS	Terminal	last character	Attr0	BC_CN[2647] = B0h from 0 with bit 7 set.
+TWTERM50.BAS	Title	last character	ColL%	BC_CN[3107] = CCh from L with bit 7 set.
+TWTERM50.BAS	ShipMenu	last character	DFile$	BC_CN[3341] = C5h from E with bit 7 set.
+TWTERM50.BAS	G01	name lengths	1789	331 occurrences in the symbol ledger. First sensitive BC_CN offset 45. Last 4299. Total excludes type signs and extra CONST declarations.
+TWTERM50.BAS	G02	name lengths	75	18 occurrences in the symbol ledger. First sensitive BC_CN offset 293. Last 4299. Total excludes type signs and extra CONST declarations.
+TWTERM50.BAS	G03	name lengths	25	8 occurrences in the symbol ledger. First sensitive BC_CN offset 461. Last 4299. Total excludes type signs and extra CONST declarations.
+TWTERM50.BAS	G04	name lengths	1	1 occurrences in the symbol ledger. First sensitive BC_CN offset 623. Last 4299. Total excludes type signs and extra CONST declarations.
+TWTERM50.BAS	G05	name lengths	5	1 occurrences in the symbol ledger. First sensitive BC_CN offset 1215. Last 4299. Total excludes type signs and extra CONST declarations.
+TWTERM50.BAS	G06	name lengths	327	78 occurrences in the symbol ledger. First sensitive BC_CN offset 2599. Last 4299. Total excludes type signs and extra CONST declarations.
+TWTERM50.BAS	G07	name lengths	90	5 occurrences in the symbol ledger. First sensitive BC_CN offset 2635. Last 4299. Total excludes type signs and extra CONST declarations.
+TWTERM50.BAS	G08	name lengths	69	23 occurrences in the symbol ledger. First sensitive BC_CN offset 2983. Last 4299. Total excludes type signs and extra CONST declarations.
+TWTERM50.BAS	G09	name lengths	327	96 occurrences in the symbol ledger. First sensitive BC_CN offset 4299. Last 4299. Total excludes type signs and extra CONST declarations.
+TWTERM50.BAS	module	over 79 columns	2	DATA rows or quoted screen text at lines 2265, 2410.
+WILLS.BAS	DrawText	unused CONST	GlyphWidth	Keep declaration and spelling for BC name and constant pools.
+WILLS.BAS	G01	name lengths	164	57 occurrences in the symbol ledger. First sensitive BC_CN offset 15. Last 3129. Total excludes type signs and extra CONST declarations.
+WILLS.BAS	G02	name lengths	87	18 occurrences in the symbol ledger. First sensitive BC_CN offset 95. Last 3129. Total excludes type signs and extra CONST declarations.
+WILLS.BAS	G03	name lengths	103	15 occurrences in the symbol ledger. First sensitive BC_CN offset 119. Last 3129. Total excludes type signs and extra CONST declarations.
+WILLS.BAS	G04	name lengths	62	6 occurrences in the symbol ledger. First sensitive BC_CN offset 1713. Last 3129. Total excludes type signs and extra CONST declarations.
+WILLS.BAS	G05	name lengths	3	1 occurrences in the symbol ledger. First sensitive BC_CN offset 2837. Last 3129. Total excludes type signs and extra CONST declarations.

@@ -1,0 +1,185 @@
+file	term	meaning
+TWTERM50.BAS	Opt$()	Shared game strings and macro substitutions. The index following a percent sign in a macro selects an entry.
+TWTERM50.BAS	Opt$(15), Opt$(18)	Last sector change and current sector as text. The current number is right justified to four places.
+TWTERM50.BAS	Opt$(16), Opt$(19)	Stardock sector and current port class text.
+TWTERM50.BAS	Opt$(20) to Opt$(22)	Ship options. An asterisk in the configuration file stands for an empty setting.
+TWTERM50.BAS	SectCutoff%, Sectors%	Universe size. The same first word of COMMON has shorter names in other modules.
+TWTERM50.BAS	ShortHop%	Threshold below which the travel macro appends a carriage return to a sector number.
+TWTERM50.BAS	Hist(), PageBuf()	Scrollback and full screen report buffers. Each line holds 76 characters.
+TWTERM50.BAS	Bust%()	Per-sector warning for a previous port bust. Separate from the deployed fighter map.
+TWTERM50.BAS	#6, #7	Capture log and flight recorder. Recorder mode 1 plays back and 2 records incoming traffic.
+TWTERM50.BAS	Game.cfg	Three numeric groups, date and display settings, dock sector and options. SaveGame reads the same groups in the order it writes them.
+SETUP.BAS	Dial$()	Entries 1 to 4 are initialization, hangup, dial prefix and timeout. Entries 5 to 9 pair with 10 to 14 in TWTdial.cfg.
+TWFEATS.BAS	SectRec, #9	The .SCT file uses 39 positions per record including the line ending. The 37 character text has the sector at 1, warps at 6, 11, 16, 21, 26 and 31, then port flag P and class at 36 and 37.
+TWFEATS.BAS	Home%()	Class zero sectors. Sol is sector one. Other locations occupy the next two slots.
+TWFEATS.BAS	ReadF$, Temp$	Alternate lists of paths at successive distances. The last four characters of each path select the next record.
+TWEXTRA.BAS	.DAT, .AST	Game reports and the sector summary assembled from the reports.
+TWEXTRA.BAS	ReadLine$	Retains a 4K disk buffer. Active tracks the open file and Done signals end of input.
+MAPER.BAS	Links$()	One arm per adjacent sector. Column one is the neighbor. Later columns hold warps from that neighbor.
+MAPER.BAS	Figs%()	Marks deployed fighters for the sector display. The map legend uses the CP437 alpha character.
+TWMACRO.BAS	SEND, S	Send literal text or a numbered option. A trailing semicolon supplies a return.
+TWMACRO.BAS	TextCol%	Column found by FindLine. Reused as a wait flag while RunCode waits for a prompt.
+TWMACRO.BAS	Opt$(12), Opt$(13)	Sector numbers swapped between the outbound and return parts of a trading run.
+PLAYVOC.BAS	Pack	The word passed by SEG selects the RUCKUS function. The following word receives status. Additional words supply arguments and results.
+RUCKUS.ASM	do prefix	Adapters between the BASIC parameter block and far entry points.
+RUCKUS.ASM	VOC	Creative Voice blocks can carry samples, silence, markers, text and repeat controls.
+RUCKUS.ASM	MOD	Patterns contain rows for four channels. A music tick advances effects between rows. The mixer steps through each instrument by its current period.
+RUCKUS.ASM	DSP, DMA	The Sound Blaster processor accepts commands. DMA moves sample data between the board and memory, split at page boundaries.
+DOSMEM.ASM	UMBFLG	Upper memory allocation preferences. DOSMEMA saves and restores the DOS allocation strategy and UMB link state.
+FPRINT.ASM	FPRINT, FPRINTC	Planar text output. The clipped entry uses the viewport. With zero spacing the width table follows the character images.
+INSTALL.BAS	Finish	Tell the caller where to start after installation.
+INSTALL.BAS	Found	Look for a normal DOS file with our own DTA.
+INSTALL.BAS	AskDir	Get a destination when none was given on the command line.
+INSTALL.BAS	GetDir	Use the current drive if the drive letter is blank.
+INSTALL.BAS	Drive	Return the default drive with its colon.
+INSTALL.BAS	EditDir	Start the cursor just past the suggested directory.
+INSTALL.BAS	Unpack	Save the user's macros across an upgrade.
+INSTALL.BAS	MkPath	Make each directory before going down to the next.
+MAPER.BAS	MapSector	Follow the warps out from the selected sector.
+MAPER.BAS	NoMap	Blank the chart when no routes are known.
+MAPER.BAS	PlotSector	Fill in the first and second warps for each arm.
+MAPER.BAS	StarMap	Set up the legend and handle map commands.
+PLAYVOC.BAS	EndDAC	Shut down the sound driver.
+PLAYVOC.BAS	Shake	Rock the lower panel between the two display pages.
+PLAYVOC.BAS	Burst	Draw the flash over the ship and put the picture back.
+PLAYVOC.BAS	Flash	Switch briefly to a white background.
+PLAYVOC.BAS	InitSB	Get the board settings from the BLASTER string.
+PLAYVOC.BAS	Beam	Save the top of the screen while the beam is on.
+PLAYVOC.BAS	PlaySnd	Load a sound into DOS memory or XMS and start it.
+PLAYVOC.BAS	FreeSnd	Stop playback before returning the sample space.
+PLAYVOC.BAS	Effect	Use the speaker when there's no sound board.
+SETUP.BAS	GetText	Edit a field in the graphics window.
+SETUP.BAS	DialLine	Read the next line from a binary file.
+SETUP.BAS	Idle	Leave a hook for the keyboard loop.
+SETUP.BAS	Center	Center a heading on an 80 column screen.
+SETUP.BAS	Welcome	Put up the opening panel.
+SETUP.BAS	Settings	Get the modem and universe options.
+SETUP.BAS	DialSetup	Edit the modem commands and phone numbers.
+SETUP.BAS	ShowPic	Load a picture at the given screen position.
+SETUP.BAS	EditField	Handle insert, delete and cursor keys in a dial field.
+SETUP.BAS	ReadDial	Read the modem strings before the phone list.
+SETUP.BAS	Tile	Make the fill pattern for the heading.
+SETUP.BAS	AskValue	Center a prompt with room for the reply.
+SETUP.BAS	CheckArgs	Check the display and pick the setup page.
+SETUP.BAS	ReadKey	Return extended keys as negative scan codes.
+SETUP.BAS	PutText	Write characters with the BIOS colour attribute.
+SETUP.BAS	SaveCfg	Write the game configuration.
+SETUP.BAS	ShipSetup	Put up the ship control panel.
+SETUP.BAS	DialPanel	Draw a raised panel and clear the text area.
+SETUP.BAS	Texture	Make the background pattern.
+TWEXTRA.BAS	SortList	Sort the selected part of the file list.
+TWEXTRA.BAS	ReadLine	Read a line without losing the rest of the disk block.
+TWEXTRA.BAS	DecodePak	Unpack the text in the PowerPak.
+TWEXTRA.BAS	Delay	Wait for the BIOS clock to tick.
+TWEXTRA.BAS	TrimTraders	Drop old entries from the trader file.
+TWEXTRA.BAS	FindFile	A blank mask asks DOS for the next directory entry.
+TWEXTRA.BAS	Picture	Save or load a section of the graphics screen.
+TWEXTRA.BAS	EditRun	Highlight the macro editor or run button.
+TWEXTRA.BAS	PutChar	Handle backspace and keep the line buffer up to date.
+TWEXTRA.BAS	Button	Draw a bevel around the selected button.
+TWEXTRA.BAS	EditText	Edit a line with the cursor keys.
+TWEXTRA.BAS	Message	Center a message on the bottom line.
+TWEXTRA.BAS	ProbeList	List distant sectors for the ether probe.
+TWEXTRA.BAS	FormatPorts	Put a downloaded port list in sector order.
+TWEXTRA.BAS	Choices	Pick out the hot letters marked with an ampersand.
+TWEXTRA.BAS	InputText	Read a field at the given row and column.
+TWEXTRA.BAS	Ask	Leave room for the answer when centering the prompt.
+TWEXTRA.BAS	QUITMSG	Set the prompt endings for this game.
+TWEXTRA.BAS	GetKey	Keep the clock running while waiting for a key.
+TWEXTRA.BAS	GameMenu	Show the commands for the current Trade Wars prompt.
+TWEXTRA.BAS	Offline	Display the carrier warning once.
+TWEXTRA.BAS	PrintFile	Send a disk file to the printer.
+TWEXTRA.BAS	WriteText	Use the BIOS to write coloured text at the cursor.
+TWEXTRA.BAS	CheckPak	Check the PowerPak text.
+TWEXTRA.BAS	Clock	Update the time on the control panel.
+TWEXTRA.BAS	Directory	Collect and display the names in the current directory.
+TWEXTRA.BAS	ScanLog	Pull sector reports out of the capture file.
+TWEXTRA.BAS	ScanTraders	Collect trader sightings from the log.
+TWEXTRA.BAS	Dial	Send the dial string and wait for the modem reply.
+TWEXTRA.BAS	RestoreScreen	Put back the terminal after a full screen display.
+TWEXTRA.BAS	ClearBusts	Remove busted ports from the game file.
+TWEXTRA.BAS	Stars	Move the stars in the upper window.
+TWEXTRA.BAS	Scroll	Scroll a rectangle through the video BIOS.
+TWEXTRA.BAS	PageKeys	Move through the lines in the file window.
+TWEXTRA.BAS	Assets	Gather the ship, planet and mine reports by sector.
+TWEXTRA.BAS	Utilities	Run a DOS command from the utility menu.
+TWFEATS.BAS	DataMenu	Handle the data menu and the on-line survey.
+TWFEATS.BAS	SavePort	Put the port class in the last two columns of the record.
+TWFEATS.BAS	Reminder	Add a reminder to the game's note file.
+TWFEATS.BAS	SaveWarps	Keep the port entry when replacing the warp list.
+TWFEATS.BAS	CheckWarp	See if the destination is next door.
+TWFEATS.BAS	FileChoice	Select a report or change the active game.
+TWFEATS.BAS	ViewMap	Save the terminal while the map is up.
+TWFEATS.BAS	Route	Find a course using ordinary warps or transwarp.
+TWFEATS.BAS	DeadEnds	Trace the tunnels leading into dead ends.
+TWFEATS.BAS	FindPath	Work outwards from the starting sector.
+TWFEATS.BAS	LoadLevels	Read the six warp levels for this sector.
+TWFEATS.BAS	ResetData	Rebuild the sector file from the survey.
+TWFEATS.BAS	ReadFigs	Find sectors with deployed fighters.
+TWFEATS.BAS	MergeData	Add a sector, warp or port file to this game.
+TWFEATS.BAS	NearPorts	List ports up to six hops away.
+TWFEATS.BAS	OneWays	Look for warps with no way back.
+TWFEATS.BAS	PortChanges	Compare this survey with the last port list.
+TWFEATS.BAS	PortPairs	Locate trading pairs and show goods on hand.
+TWFEATS.BAS	RobPorts	List ports with credits worth stealing.
+TWFEATS.BAS	Uncharted	Check for an empty first warp slot.
+TWFEATS.BAS	Explore	Find the closest unexplored sectors.
+TWMACRO.BAS	RecordKey	Add a keystroke to the recording.
+TWMACRO.BAS	Product	Select fuel ore, organics or equipment.
+TWMACRO.BAS	BuildTrip	Set up the travel and landing commands.
+TWMACRO.BAS	Travel	Choose a warp drive or planetary transporter.
+TWMACRO.BAS	RunMacro	Set up and run the selected macro.
+TWMACRO.BAS	AskSector	Get the other sector and allow for short sector numbers.
+TWMACRO.BAS	FindLine	Look back through the terminal lines for a prompt.
+TWMACRO.BAS	LandCmd	Choose the landing sequence for this scanner.
+TWMACRO.BAS	ReadMacro	Skip the comment lines in a macro file.
+TWMACRO.BAS	LoadMacros	Read the macro directory and key assignments.
+TWMACRO.BAS	MacroMenu	Select, edit or run a macro.
+TWMACRO.BAS	MacMaker	Start or finish recording a macro.
+TWMACRO.BAS	DoCommand	Interpret one command between braces.
+TWMACRO.BAS	MakeBid	Take the asking price from the port prompt.
+TWMACRO.BAS	TradeCmds	Build the commands for both ends of the trade.
+TWMACRO.BAS	CargoCmds	Set up the cargo transfer at each stop.
+TWMACRO.BAS	Planets	Get the planets and products for the run.
+TWMACRO.BAS	LastCmd	Count back to the previous opening brace.
+TWSCREEN.BAS	BadSize	Stop before using a sector file of the wrong size.
+TWSCREEN.BAS	CREDITS	Display the credits screen.
+TWSCREEN.BAS	PortKey	Show what each class of port buys and sells.
+TWSCREEN.BAS	ProbeHelp	Explain the ether probe settings.
+TWSCREEN.BAS	DataPanel	Draw the data menu from the list of choices.
+TWSCREEN.BAS	LevelPanel	Mark the warp levels already on disk.
+TWSCREEN.BAS	Library	Display the librarian's file menu.
+TWSCREEN.BAS	MapKey	Put the symbol key beside the sector map.
+TWSCREEN.BAS	OrderForm	Display the order form a page at a time.
+TWSCREEN.BAS	ShipPanel	Lay out the ship control window.
+TWTERM50.BAS	TogglePanel	Switch between the large terminal and the control panel.
+TWTERM50.BAS	GameLine	Look for sector reports and game events in the incoming line.
+TWTERM50.BAS	PromptMenu	Pick the command panel for this prompt.
+TWTERM50.BAS	ControlKey	Dispatch control keys.
+TWTERM50.BAS	Options	Change communications, sound and trading options.
+TWTERM50.BAS	PowerMenu	Bring up the PowerPak selections.
+TWTERM50.BAS	DialMenu	Pick a number from the dialing directory.
+TWTERM50.BAS	FunctionKey	Dispatch extended keys.
+TWTERM50.BAS	Terminal	Handle incoming characters and ANSI escape sequences.
+TWTERM50.BAS	StartUp	Check the display, game files and command line.
+TWTERM50.BAS	OpenGame	Open the game files and load the saved settings.
+TWTERM50.BAS	Title	Show the opening screen and license line.
+TWTERM50.BAS	Status	Refresh the game information on the panel.
+TWTERM50.BAS	Recorder	Switch the flight recorder on or off.
+TWTERM50.BAS	SaveGame	Write the current settings to disk.
+TWTERM50.BAS	DosShell	Restore the game screen after returning from DOS.
+TWTERM50.BAS	ShipMenu	Change ship settings and check nearby ships.
+TWTERM50.BAS	StarField	Scatter stars across the window.
+TWTERM50.BAS	Capture	Open or close the Starlog.
+TWTERM50.BAS	LibraryMenu	Browse the reports for this game.
+WILLS.BAS	SetDrive	Select a DOS drive by letter.
+WILLS.BAS	Panel	Draw a raised panel with a three pixel rim.
+WILLS.BAS	CurPath	Return the drive and directory together.
+WILLS.BAS	Exists	Check for a normal file using a private DTA.
+WILLS.BAS	Box	Draw a narrow bevel with an optional outside border.
+WILLS.BAS	DayNumber	Convert a calendar date to a Julian day.
+WILLS.BAS	DayText	Put a Julian day in month-day-year form.
+WILLS.BAS	PrnReady	Check the printer status through the BIOS.
+WILLS.BAS	SmallText	Draw the small lettering one stroke at a time.
+WILLS.BAS	DaysAgo	Count back from the supplied date.
+WILLS.BAS	DrawText	Draw the panel lettering with relative moves.
